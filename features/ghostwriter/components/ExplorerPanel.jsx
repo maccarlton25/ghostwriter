@@ -98,18 +98,19 @@ export default function ExplorerPanel({
       )}
 
       {showExplorer && (
-        <div className="sidebar-footer">
-          {rootDragHover && (
-            <div
-              className={`root-dropzone ${rootDragHover ? "active" : ""}`}
-              onDragOver={onRootDragOver}
-              onDragEnter={onRootDragOver}
-              onDragLeave={onRootDragLeave}
-              onDrop={onRootDrop}
-            >
-              Drop here to move to root
-            </div>
-          )}
+        <div
+          className="sidebar-footer"
+          onDragOver={onRootDragOver}
+          onDragEnter={onRootDragOver}
+          onDragLeave={onRootDragLeave}
+        >
+          <div
+            className={`root-dropzone ${rootDragHover ? "active" : ""}`}
+            onDrop={onRootDrop}
+            aria-hidden={!rootDragHover}
+          >
+            Drop here to move to root
+          </div>
           <div className="explorer-tips">
             <p className="tips-heading">Tab with AI</p>
             <p>

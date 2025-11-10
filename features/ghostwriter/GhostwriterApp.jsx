@@ -7,6 +7,7 @@ import ExplorerPanel from "./components/ExplorerPanel.jsx";
 import EditorSurface from "./components/EditorSurface.jsx";
 import EditorTabs from "./components/EditorTabs.jsx";
 import RailControls from "./components/RailControls.jsx";
+import WelcomeModal from "./components/WelcomeModal.jsx";
 
 import {
   FILES_STORAGE_KEY,
@@ -76,6 +77,7 @@ export default function GhostwriterApp() {
   const [editingNodeId, setEditingNodeId] = useState(null);
   const [editingName, setEditingName] = useState("");
   const [editingSource, setEditingSource] = useState(null);
+  const [showWelcome, setShowWelcome] = useState(false);
 
   const activeSuggestion = Boolean(suggestionText);
   const flatFiles = useMemo(() => flattenFiles(tree), [tree]);
@@ -95,6 +97,21 @@ export default function GhostwriterApp() {
       renameInputRef.current.select();
     }
   }, [editingNodeId]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hasSeen = window.localStorage.getItem("ghostwriter.welcomeSeen");
+    if (!hasSeen) {
+      setShowWelcome(true);
+    }
+  }, []);
+
+  const handleDismissWelcome = useCallback(() => {
+    setShowWelcome(false);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("ghostwriter.welcomeSeen", "true");
+    }
+  }, []);
 
   useEffect(() => {
     setOpenFileIds((prev) => {
@@ -1040,6 +1057,7 @@ export default function GhostwriterApp() {
           onApplyTemplate={applyTemplate}
         />
       </main>
+      <WelcomeModal open={showWelcome} onClose={handleDismissWelcome} />
     </div>
   );
 }

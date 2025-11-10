@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export default function RailControls({
   showExplorer,
   showChat,
@@ -8,6 +10,15 @@ export default function RailControls({
 }) {
   return (
     <div className="rail left-rail">
+      <div className="rail-logo">
+        <Image
+          src="/images/ghostwriter.png"
+          alt="Ghostwriter mark"
+          width={32}
+          height={32}
+          priority
+        />
+      </div>
       <button
         type="button"
         className={`rail-icon ${showExplorer ? "active" : ""}`}
