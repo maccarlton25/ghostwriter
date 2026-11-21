@@ -38,8 +38,8 @@ import {
 } from "./lib/suggestions.js";
 
 export default function GhostwriterApp() {
-  const initialTreeRef = useRef(getInitialTree());
-  const treeRef = useRef(initialTreeRef.current);
+  const [tree, setTree] = useState(getInitialTree);
+  const treeRef = useRef(tree);
   const editorRef = useRef(null);
   const ghostSpanRef = useRef(null);
   const suppressSelectionClearRef = useRef(false);
@@ -57,13 +57,12 @@ export default function GhostwriterApp() {
   const [isLoading, setIsLoading] = useState(false);
   const [showExplorer, setShowExplorer] = useState(true);
   const [showChat, setShowChat] = useState(false);
-  const [tree, setTree] = useState(initialTreeRef.current);
   const [openFileIds, setOpenFileIds] = useState(() => {
-    const initialFiles = flattenFiles(initialTreeRef.current);
+    const initialFiles = flattenFiles(tree);
     return initialFiles.length ? [initialFiles[0].id] : [];
   });
   const [activeFileId, setActiveFileId] = useState(() => {
-    const first = flattenFiles(initialTreeRef.current)[0];
+    const first = flattenFiles(tree)[0];
     return first?.id ?? null;
   });
   const [contextMenu, setContextMenu] = useState(null);
